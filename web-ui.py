@@ -1,6 +1,5 @@
-import multiprocessing
 import traceback
-import atexit
+import re
 from dataclasses import asdict
 from pathlib import Path
 import json
@@ -8,7 +7,7 @@ import json
 from hydra import initialize_config_dir, compose
 from omegaconf import OmegaConf
 
-import utils.excepthook  # noqa
+import excepthook  # noqa
 import functools
 import os
 import platform
@@ -23,6 +22,7 @@ import io
 import hmac
 import multiprocessing as mp
 import queue as queue_mod
+
 import datetime
 import secrets
 import time
@@ -30,17 +30,20 @@ import time
 import webview
 import werkzeug.serving
 from flask import Flask, render_template, request, Response, jsonify
+from werkzeug.utils import secure_filename
 
-from utils import routed_pickle
+import routed_pickle
 from config import InferenceConfig
 from osuT5.osuT5.event import ContextType
 from osuT5.osuT5.inference.server import InferenceClient
 from osuT5.osuT5.utils import load_model_loaders
-from inference import compile_args, get_server_address, main, should_load_separate_timing_model
+from inference import compile_args, get_server_address, main
 
 script_dir = os.path.dirname(os.path.abspath(__file__))
 template_folder = os.path.join(script_dir, 'template')
 static_folder = os.path.join(script_dir, 'static')
+UPLOAD_FOLDER = os.path.join(script_dir, "uploads")
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 descriptor_dataset_paths = {
     'omdb': Path(script_dir) / 'datasets' / 'omdb_descriptors.json',
     'user_tags': Path(script_dir) / 'datasets' / 'tags_2026.json',
@@ -288,33 +291,9 @@ class Api:
 processes = {}
 cancelled_jobs = set()
 process_lock = threading.Lock()
-owned_server_clients = {}
-owned_server_clients_lock = threading.Lock()
-inference_start_lock = threading.Lock()
-shutdown_lock = threading.Lock()
-shutdown_started = False
 
 
-def _model_server_key(args, *, auto_select_gamemode_model: bool, lora_path: str | None):
-    socket_path = get_server_address(
-        args.model_path,
-        lora_path=lora_path,
-        gamemode=args.gamemode,
-        auto_select_gamemode_model=auto_select_gamemode_model,
-    )
-
-    return (socket_path, str(args.device), args.precision, args.attn_implementation,
-            args.fast_decoder_loop, args.max_batch_size)
-
-
-def _ensure_model_server(args, *, auto_select_gamemode_model: bool, lora_path: str | None):
-    # Caller holds owned_server_clients_lock through lookup, startup and insertion.
-    key = _model_server_key(args, auto_select_gamemode_model=auto_select_gamemode_model, lora_path=lora_path)
-    existing_client = owned_server_clients.get(key)
-    if existing_client is not None:
-        existing_client.ensure_server()
-        return
-
+def _ensure_inference_server(args):
     model_loader, tokenizer_loader = load_model_loaders(
         ckpt_path=args.model_path,
         t5_args=args.train,
@@ -323,106 +302,23 @@ def _ensure_model_server(args, *, auto_select_gamemode_model: bool, lora_path: s
         attn_implementation=args.attn_implementation,
         eval_mode=True,
         pickle_module=routed_pickle,
-        lora_path=lora_path,
+        lora_path=args.lora_path,
         gamemode=args.gamemode,
-        auto_select_gamemode_model=auto_select_gamemode_model,
+        auto_select_gamemode_model=args.auto_select_gamemode_model,
     )
     _server_owner_client = InferenceClient(
         model_loader,
         tokenizer_loader,
         max_batch_size=args.max_batch_size,
-        idle_timeout=3600,
-        server_thread_daemon=True,
-        socket_path=key[0],
-        fast_decoder_loop=args.fast_decoder_loop,
+        socket_path=get_server_address(
+            args.model_path,
+            gamemode=args.gamemode,
+            auto_select_gamemode_model=args.auto_select_gamemode_model,
+        ),
     )
 
     # Start the server in a dedicated thread that outlives per-job workers.
     _server_owner_client.ensure_server()
-
-    owned_server_clients[key] = _server_owner_client
-
-
-def _ensure_inference_server(args):
-    specs = [(args.auto_select_gamemode_model, args.lora_path)]
-    if should_load_separate_timing_model(args):
-        specs.append((False, None))
-    required_keys = {
-        _model_server_key(args, auto_select_gamemode_model=auto_select, lora_path=lora)
-        for auto_select, lora in specs
-    }
-    with owned_server_clients_lock:
-        obsolete_keys = owned_server_clients.keys() - required_keys
-        if obsolete_keys:
-            with process_lock:
-                if any(rec["process"].is_alive() for rec in processes.values()):
-                    raise ValueError("Wait for the current generation to finish before changing models or precision.")
-        for key in obsolete_keys:
-            # Finish releasing the previous weights before loading replacements.
-            owned_server_clients[key].shutdown_server()
-            del owned_server_clients[key]
-        for auto_select, lora in specs:
-            _ensure_model_server(args, auto_select_gamemode_model=auto_select, lora_path=lora)
-
-
-def _shutdown_inference_processes():
-    with process_lock:
-        active_processes = list(processes.items())
-        processes.clear()
-        cancelled_jobs.update(job_id for job_id, _ in active_processes)
-
-    for _, rec in active_processes:
-        proc = rec.get("process")
-        q = rec.get("queue")
-
-        if proc is not None:
-            try:
-                if proc.is_alive():
-                    if sys.platform == 'win32':
-                        subprocess.run(['taskkill', '/F', '/T', '/PID', str(proc.pid)], capture_output=True, timeout=5)
-                    else:
-                        proc.terminate()
-            except Exception:
-                pass
-
-            try:
-                proc.join(timeout=5)
-            except Exception:
-                pass
-
-        if q is not None:
-            try:
-                q.cancel_join_thread()
-            except Exception:
-                pass
-            try:
-                q.close()
-            except Exception:
-                pass
-
-
-def _shutdown_owned_model_servers():
-    with owned_server_clients_lock:
-        server_clients = list(owned_server_clients.values())
-        owned_server_clients.clear()
-
-    for client in server_clients:
-        try:
-            client.shutdown_server()
-        except Exception:
-            traceback.print_exc()
-
-
-def _shutdown_application_resources():
-    global shutdown_started
-
-    with shutdown_lock:
-        if shutdown_started:
-            return
-        shutdown_started = True
-
-    _shutdown_inference_processes()
-    _shutdown_owned_model_servers()
 
 
 def _coerce_optional_int(v):
@@ -439,19 +335,6 @@ def _coerce_optional_float(v):
 
 def _coerce_bool_checkbox(form, key: str) -> bool:
     return key in form
-
-
-def _validate_year_for_model(model_name: str | None, year: int | None) -> None:
-    if year is None:
-        return
-
-    min_year = 2007
-    max_year = 2024 if model_name == 'v32' else 2023
-
-    if year < min_year or year > max_year:
-        raise ValueError(
-            f"Year must be between {min_year} and {max_year} for model '{model_name or 'unknown'}'."
-        )
 
 
 class _QueueWriter(io.TextIOBase):
@@ -548,6 +431,44 @@ def check_bf16_support():
     except Exception as e:
         return jsonify({"supported": False, "reason": str(e)})
 
+@app.route('/upload_audio', methods=['POST'])
+def upload_audio():
+    try:
+        if 'file' not in request.files:
+            return jsonify({
+                "success": False,
+                "error": "No file provided"
+            }), 400
+
+        file = request.files['file']
+
+        if not file.filename:
+            return jsonify({
+                "success": False,
+                "error": "Empty filename"
+            }), 400
+
+        filename = secure_filename(file.filename)
+
+        save_path = os.path.join(
+            UPLOAD_FOLDER,
+            filename
+        )
+
+        file.save(save_path)
+
+        return jsonify({
+            "success": True,
+            "path": save_path
+        })
+
+    except Exception as e:
+        traceback.print_exc()
+
+        return jsonify({
+            "success": False,
+            "error": str(e)
+        }), 500
 
 @app.route('/start_inference', methods=['POST'])
 def start_inference():
@@ -571,10 +492,6 @@ def start_inference():
     cfg.gamemode = _coerce_optional_int(request.form.get('gamemode')) or 0
     cfg.difficulty = _coerce_optional_float(request.form.get('difficulty'))
     cfg.year = _coerce_optional_int(request.form.get('year'))
-    try:
-        _validate_year_for_model(config_name, cfg.year)
-    except ValueError as ve:
-        return jsonify({"status": "error", "message": str(ve)}), 400
 
     # Numeric settings
     cfg.hp_drain_rate = _coerce_optional_float(request.form.get('hp_drain_rate'))
@@ -622,8 +539,6 @@ def start_inference():
     # Precision
     if _coerce_bool_checkbox(request.form, 'enable_bf16'):
         cfg.precision = 'bf16'
-    else:
-        cfg.precision = 'fp32'
 
     # Descriptor lists
     descriptors = request.form.getlist('descriptors')
@@ -647,18 +562,9 @@ def start_inference():
         traceback.print_exc()
         return jsonify({"status": "error", "message": str(ve)}), 400
 
-    # Serialize model selection through worker registration so a concurrent
-    # request cannot unload a server before its first worker starts.
-    with inference_start_lock:
-        return _start_inference_job(cfg, job_id)
-
-
-def _start_inference_job(cfg, job_id):
     # Ensure a shared server is running, owned by web UI.
     try:
         _ensure_inference_server(cfg)
-    except ValueError as e:
-        return jsonify({"status": "error", "message": str(e)}), 409
     except Exception as e:
         traceback.print_exc()
         return jsonify({"status": "error", "message": f"Failed to ensure inference server: {e}"}), 500
@@ -670,7 +576,7 @@ def _start_inference_job(cfg, job_id):
         p.start()
 
         with process_lock:
-            processes[job_id] = {"process": p, "queue": q}
+            processes[job_id] = { "process": p, "queue": q, "logs": [], "status": "Starting", "progress": 0}
 
         return jsonify({"status": "success", "message": "Inference started", "job_id": job_id}), 202
     except Exception as e:
@@ -698,6 +604,7 @@ def stream_output():
         full_output_lines = []
         error_occurred = False
         exit_code = None
+        client_disconnected = False
 
         try:
             while True:
@@ -712,13 +619,50 @@ def stream_output():
 
                 if isinstance(item, dict) and item.get("_event") == "exit":
                     exit_code = item.get("code", 0)
+
+                    with process_lock:
+                        if job_id in processes:
+                            if exit_code == 0:
+                                processes.pop(job_id, None)
+                            else:
+                                processes[job_id]["status"] = "failed"
                     break
 
                 line = str(item)
+                print("LOG:", repr(line))
                 full_output_lines.append(line + "\n")
-                yield f"data: {line.rstrip()}\n\n"
-                sys.stdout.flush()
 
+                with process_lock:
+                    if job_id in processes:
+                        processes[job_id]["logs"].append(line)
+
+                        lower = line.lower()
+                        if "timing" in lower:
+                            processes[job_id]["status"] = "Generating Timing"
+                        elif "diffusion" in lower:
+                            processes[job_id]["status"] = "Refining Coordinates"
+                        elif "slider" in lower:
+                            processes[job_id]["status"] = "Generating Sliders"
+                        elif "save" in lower:
+                            processes[job_id]["status"] = "Saving"
+
+                        m = re.search(r'(\d+)%\|', line)
+                        if m:
+                            processes[job_id]["progress"] = int(m.group(1))
+
+                try:
+                    yield f"data: {line.rstrip()}\n\n"
+                    sys.stdout.flush()
+                except (
+                    BrokenPipeError,
+                    ConnectionResetError,
+                ):
+                    break
+
+                except GeneratorExit:
+                    client_disconnected = True
+                    return
+                
             # Determine error state.
             if exit_code and exit_code != 0:
                 with process_lock:
@@ -752,30 +696,38 @@ def stream_output():
             completion_message = "Process completed"
             if error_occurred:
                 completion_message += " with errors"
-            yield f"event: end\ndata: {completion_message}\n\n"
+            if not client_disconnected:
+                yield f"event: end\ndata: {completion_message}\n\n"
 
             # Cleanup.
             with process_lock:
-                processes.pop(job_id, None)
                 cancelled_jobs.discard(job_id)
 
-            try:
-                if proc is not None:
-                    proc.join(timeout=1)
-            except Exception:
-                pass
-
-            try:
-                q.cancel_join_thread()
-            except Exception:
-                pass
-
-            try:
-                q.close()
-            except Exception:
-                pass
-
     return Response(generate(), mimetype='text/event-stream')
+
+@app.route('/jobs')
+def jobs():
+
+    with process_lock:
+
+        result = []
+
+        for job_id, rec in processes.items():
+
+         result.append({
+             "job_id": job_id,
+             "status": rec.get(
+                 "status",
+                 "unknown"
+         ),
+         "progress": rec.get(
+             "progress",
+             0
+         ),
+         "alive": rec["process"].is_alive()
+})
+
+        return jsonify(result)
 
 
 @app.route('/cancel_inference', methods=['POST'])
@@ -959,10 +911,10 @@ def run_flask(port):
 
     # Use threaded=True for better concurrency within Flask
     # Avoid debug=True as it interferes with threading and pywebview
-    print(f"Starting Flask server on http://127.0.0.1:{port}")
+    print(f"Starting Flask server on http://0.0.0.0:{port}")
     try:
         # Explicitly set debug=False, in addition to FLASK_ENV=production
-        app.run(host='127.0.0.1', port=port, threaded=True, debug=False)
+        app.run(host='0.0.0.0', port=port, threaded=True, debug=False)
     except OSError as e:
         print(f"Flask server could not start on port {port}: {e}")
         # Optionally: try another port or exit
@@ -974,7 +926,7 @@ def find_available_port(start_port=5000, max_tries=100):
     for port in range(start_port, start_port + max_tries):
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
             try:
-                s.bind(('127.0.0.1', port))
+                s.bind(('0.0.0.0', port))
                 print(f"Found available port: {port}")
                 return port
             except OSError:
@@ -982,49 +934,15 @@ def find_available_port(start_port=5000, max_tries=100):
     raise IOError("Could not find an available port.")
 
 
-def launch_browser_fallback(flask_url, flask_thread):
-    """Keep the server alive when an embedded window cannot be created."""
-    print(f"Running without an embedded window. Open {flask_url} in your browser.")
-    print("Press Ctrl+C to stop the server.")
-
-    try:
-        while flask_thread.is_alive():
-            time.sleep(1)
-    except KeyboardInterrupt:
-        print("\nStopping server...")
-    finally:
-        _shutdown_application_resources()
-
-
-def launch_webview_window(window_title, flask_url, window_width, window_height, api):
-    """Create the embedded pywebview window when a GUI backend is available."""
-    print(f"Creating pywebview window loading URL: {flask_url}")
-    try:
-        webview.create_window(
-            window_title,
-            url=flask_url,
-            width=window_width,
-            height=window_height,
-            resizable=True,
-            js_api=api,
-        )
-        webview.start()
-        print("Pywebview window closed. Shutting down application resources...")
-        _shutdown_application_resources()
-        print("Application shutdown complete. Exiting.")
-        return True
-    except Exception as e:
-        print(f"pywebview could not start an embedded window: {e}")
-        print(traceback.format_exc())
-        return False
-
-
 # --- Main Execution ---
 if __name__ == '__main__':
-    # Use spawn instead of fork to avoid issues with CUDA on Linux
-    multiprocessing.set_start_method('spawn', force=True)
-    atexit.register(_shutdown_application_resources)
-
+    try:
+        mp.set_start_method(
+            "spawn",
+            force=True
+        )
+    except RuntimeError:
+        pass
     # Find an available port for Flask
     flask_port = find_available_port()
 
@@ -1053,10 +971,25 @@ if __name__ == '__main__':
 
     # Create the pywebview window pointing to the Flask server
     window_title = 'Mapperatorinator'
-    flask_url = f'http://127.0.0.1:{flask_port}/'
+    flask_url = f'http://localhost:{flask_port}/'
+
+    print(f"Creating pywebview window loading URL: {flask_url}")
 
     # Instantiate the API class (doesn't need window object anymore)
     api = Api()
 
-    if not launch_webview_window(window_title, flask_url, window_width, window_height, api):
-        launch_browser_fallback(flask_url, flask_thread)
+    # Pass api instance directly to create_window via js_api
+    window = webview.create_window(
+        window_title,
+        url=flask_url,
+        width=window_width,  # Use calculated width
+        height=window_height,  # Use calculated height
+        resizable=True,
+        js_api=api  # Expose Python API class here
+    )
+
+    # Start the pywebview event loop (no args needed here now)
+    webview.start()
+
+    print("Pywebview window closed. Exiting application.")
+    # Flask thread will exit automatically as it's a daemon

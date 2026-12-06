@@ -11,7 +11,7 @@
  *   4. Use I18n.t('key.path') to get translated strings in JavaScript
  */
 
-const I18n = (function () {
+const I18n = (function() {
     'use strict';
 
     // Private variables
@@ -22,7 +22,6 @@ const I18n = (function () {
     const DEFAULT_LANGUAGE = 'en';
     const SUPPORTED_LANGUAGES = [
         { code: 'en', name: 'English' },
-        { code: 'ru', name: 'Русский' },
         { code: 'zh-CN', name: '简体中文' },
         { code: 'bpd_catgirl', name: 'BPD Catgirl' }
     ];
@@ -104,7 +103,7 @@ const I18n = (function () {
      */
     function t(keyPath, params) {
         let result = getNestedValue(translations, keyPath);
-
+        
         // Fallback to English if not found
         if (result === undefined) {
             result = getNestedValue(fallbackTranslations, keyPath);
@@ -134,32 +133,18 @@ const I18n = (function () {
      */
     function getNestedValue(obj, path) {
         if (!obj || !path) return undefined;
-
+        
         const keys = path.split('.');
         let current = obj;
-
+        
         for (const key of keys) {
             if (current === undefined || current === null) {
                 return undefined;
             }
             current = current[key];
         }
-
+        
         return current;
-    }
-
-    function getElementTranslationParams(element, attributeName) {
-        const rawParams = element.getAttribute(attributeName);
-        if (!rawParams) {
-            return undefined;
-        }
-
-        try {
-            return JSON.parse(rawParams);
-        } catch (error) {
-            console.warn(`[i18n] Invalid translation params on ${attributeName}:`, rawParams, error);
-            return undefined;
-        }
     }
 
     function syncPageTitle(title) {
@@ -189,8 +174,7 @@ const I18n = (function () {
         // Update elements with data-i18n attribute
         document.querySelectorAll('[data-i18n]').forEach(element => {
             const key = element.getAttribute('data-i18n');
-            const params = getElementTranslationParams(element, 'data-i18n-params');
-            const translation = t(key, params);
+            const translation = t(key);
             if (translation !== key) {
                 // Check for suffix attribute (used for negative descriptors)
                 const suffix = element.getAttribute('data-i18n-suffix');
@@ -201,9 +185,7 @@ const I18n = (function () {
         // Update elements with data-i18n-title attribute (for tooltips)
         document.querySelectorAll('[data-i18n-title]').forEach(element => {
             const key = element.getAttribute('data-i18n-title');
-            const params = getElementTranslationParams(element, 'data-i18n-title-params') ||
-                getElementTranslationParams(element, 'data-i18n-params');
-            const translation = t(key, params);
+            const translation = t(key);
             if (translation !== key) {
                 element.setAttribute('title', translation);
             }
@@ -243,14 +225,14 @@ const I18n = (function () {
             } else {
                 translations = await loadLanguageFile(lang);
             }
-
+            
             currentLanguage = lang;
             localStorage.setItem(STORAGE_KEY, lang);
             applyTranslations();
-
+            
             // Trigger custom event for components that need to update
             window.dispatchEvent(new CustomEvent('languageChanged', { detail: { language: lang } }));
-
+            
             console.log(`[i18n] Language changed to: ${lang}`);
             return true;
         } catch (error) {
@@ -283,7 +265,7 @@ const I18n = (function () {
         const select = document.createElement('select');
         select.id = 'language-selector';
         select.className = 'styled-select language-select';
-
+        
         getSupportedLanguages().forEach(lang => {
             const option = document.createElement('option');
             option.value = lang.code;
@@ -324,7 +306,7 @@ if (typeof document !== 'undefined') {
             if (pageTitle && pageTitle !== 'page.title') {
                 document.title = pageTitle;
                 if (window.pywebview?.api?.set_window_title) {
-                    Promise.resolve(window.pywebview.api.set_window_title(pageTitle)).catch(() => { });
+                    Promise.resolve(window.pywebview.api.set_window_title(pageTitle)).catch(() => {});
                 }
             }
         }
