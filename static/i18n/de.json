@@ -1,0 +1,1054 @@
+{
+    "meta": {
+        "language": "de",
+        "name": "Deutsch",
+        "version": "1.0.0",
+        "author": "Mapperatorinator Team"
+    },
+    "page": {
+        "title": "Mapperatorinator Oberfläche"
+    },
+    "sections": {
+        "paths": "Pfade",
+        "basic_settings": "Grundlegende Einstellungen",
+        "song_metadata": "Song Metadaten",
+        "difficulty_metadata": "Schwierigkeits Metadaten",
+        "advanced_settings": "Erweiterte Einstellungen",
+        "generation_interval": "Generierungs Interval",
+        "options": "Optionen",
+        "descriptors": "Deskriptoren",
+        "negative_descriptors": "Negative Deskriptoren",
+        "config": "Konfiguration",
+        "in_context_options": "In-Kontext Optionen"
+    },
+    "labels": {
+        "audio_path": "Audio Pfad",
+        "output_path": "Ausgabe Pfad",
+        "beatmap_path": "Beatmap Pfad",
+        "model": "Modell",
+        "gamemode": "Spielmodus",
+        "difficulty": "Schwierigkeit (Sternewertung)",
+        "title": "Titel",
+        "title_unicode": "Titel (Unicode)",
+        "artist": "Künstler",
+        "artist_unicode": "Künstler (Unicode)",
+        "creator": "Ersteller",
+        "version": "Version",
+        "preview_time": "Vorschauzeit (ms)",
+        "background_image": "Hintergrundbild",
+        "source": "Quelle",
+        "tags": "Tags",
+        "hp_drain_rate": "HP Abzugsrate (HP)",
+        "circle_size": "Kreisgröße (CS)",
+        "overall_difficulty": "Generelle Schwierigkeit (OD)",
+        "approach_rate": "Annäherungsrate (AR)",
+        "slider_multiplier": "Slider Multiplikator",
+        "slider_tick_rate": "Slider Tickrate",
+        "keycount": "Tastenanzahl",
+        "hold_note_ratio": "Notenhalterate",
+        "scroll_speed_ratio": "Scrollgeschwindigkeitsrate",
+        "lora_path": "LoRA Pfad oder ID",
+        "seed": "Zufallsgenerator Startwert",
+        "mapper_id": "Mapper-ID",
+        "cfg_scale": "CFG Skalierung",
+        "temperature": "Temperatur",
+        "top_p": "Top-p",
+        "year": "Jahr (2007-2023)",
+        "start_time": "Startzeit (ms)",
+        "end_time": "Endzeit (ms)"
+    },
+    "tooltips": {
+        "audio_path": "Pfad zur Audiodatei",
+        "output_path": "Pfad zum Ausgabeordner",
+        "beatmap_path": "Pfad zur .osu Datei um Metadaten, Audiopfad und Ausgabepfad automatisch auszufüllen oder als Referenz zu verwenden",
+        "difficulty": "Schwierigkeit (Sternewertung)",
+        "title": "Songtitel",
+        "title_unicode": "Songtitel in Unicode/Japanese",
+        "artist": "Künstler",
+        "artist_unicode": "Künstlername in Unicode/Japanese",
+        "creator": "Beatmap Ersteller/Mapper Name",
+        "version": "Beatmap Version/Schwierigkeitsname",
+        "preview_time": "Vorschauzeit in Millisekunden",
+        "background_image": "Hintergrundbild Datei",
+        "source": "Quelle (z.B., Album, Anime, Spiel)",
+        "tags": "Tags zum Suchen und Kategorisieren, durch Leerzeichen getrennt",
+        "hp_drain_rate": "HP-Drain-Rate (HP)",
+        "circle_size": "Kreisgröße (CS)",
+        "overall_difficulty": "Gesamtschwierigkeit (OD)",
+        "approach_rate": "Annäherungsrate (AR)",
+        "slider_multiplier": "Slider-Geschwindigkeitsmultiplikator",
+        "slider_tick_rate": "Slider-Tick-Rate",
+        "keycount": "Anzahl der Tasten für Mania",
+        "hold_note_ratio": "Verhältnis der Hold-Noten für Mania, 0–1",
+        "scroll_speed_ratio": "Scroll-Geschwindigkeitsverhältnis für Mania und CTB, 0–1",
+        "lora_path": "Pfad zu einem Ordner oder HuggingFace-Repository mit LoRA-Gewichten und Konfiguration. Damit lässt sich der Stil des Modells über seine üblichen Fähigkeiten hinaus anpassen.",
+        "seed": "Zufalls-Seed für die Generierung",
+        "mapper_id": "Mapper-Benutzer-ID für den Stil",
+        "cfg_scale": "Stärke der Classifier-Free Guidance",
+        "year": "Erscheinungsjahr des Songs (2007–2023)",
+        "start_time": "Startzeit der Generierung in Millisekunden",
+        "end_time": "Endzeit der Generierung in Millisekunden",
+        "in_context_options": "Liste zusätzlicher Kontextinformationen für das Modell",
+        "descriptors": "Liste von Stil-Deskriptoren (1 Klick = einschließen, 2 Klicks = ausschließen)",
+        "negative_descriptors": "Liste von Stil-Deskriptoren, die vermieden werden sollen (1 Klick = einschließen, 2 Klicks = ausschließen)"
+    },
+    "buttons": {
+        "browse": "Durchsuchen...",
+        "run_inference": "Inferenz starten",
+        "cancel": "Abbrechen",
+        "cancelling": "Wird abgebrochen...",
+        "remove": "Entfernen",
+        "export": "Exportieren",
+        "import": "Importieren",
+        "clear": "Leeren"
+    },
+    "models": {
+        "v28": "Mapperatorinator V28",
+        "v29": "Mapperatorinator V29 (unterstützt Gamemodes und Deskriptoren)",
+        "v30": "Mapperatorinator V30 (bisheriges Bestmodell)",
+        "v31": "Mapperatorinator V31 (etwas genauer als V29)",
+        "v32-mini": "Mapperatorinator V32-mini",
+        "v32": "Mapperatorinator V32 (bestes Modell)"
+    },
+    "gamemodes": {
+        "0": "Standard",
+        "1": "Taiko",
+        "2": "Catch the Beat",
+        "3": "Mania"
+    },
+    "options": {
+        "export_osz": ".osz exportieren",
+        "export_osz_tooltip": "Ob eine .osz-Datei mit der generierten Beatmap und der Audiodatei exportiert werden soll",
+        "add_to_beatmap": "Zur Beatmap hinzufügen",
+        "add_to_beatmap_tooltip": "Ob der generierte Inhalt mit der Referenz-Beatmap zusammengeführt werden soll",
+        "overwrite_reference_beatmap": "Referenz-Beatmap überschreiben",
+        "overwrite_reference_beatmap_tooltip": "Ob die Referenz-Beatmap-Datei überschrieben werden soll, anstatt eine neue Datei zu erstellen",
+        "hitsounded": "Hitsounds hinzufügen",
+        "super_timing": "Super-Timing",
+        "super_timing_tooltip": "Ob der langsame, genaue Generator für variables BPM-Timing verwendet werden soll",
+        "enable_bf16": "BF16-Präzision",
+        "enable_bf16_tooltip": "BF16-Präzision für ca. 15 % schnellere Inferenz auf Ampere+-GPUs (RTX 30xx/40xx) verwenden"
+    },
+    "in_context_options": {
+        "TIMING": "Timing",
+        "KIAI": "Kiai",
+        "GD": "Gastschwierigkeit",
+        "NO_HS": "Kein Hitsound"
+    },
+    "progress": {
+        "title": "Fortschritt",
+        "starting": "Wird gestartet...",
+        "initializing": "Prozess wird initialisiert... Das kann einen Moment dauern.",
+        "generating_timing": "Timing wird generiert",
+        "generating_kiai": "Kiai wird generiert",
+        "generating_map": "Map wird generiert",
+        "refining_positions": "Positionen werden verfeinert",
+        "processing_complete": "Verarbeitung abgeschlossen",
+        "processing_failed": "Verarbeitung fehlgeschlagen",
+        "cancelled": "Abgebrochen",
+        "warning_detected": "Warnung bei diesem Auftrag (Generierung wird fortgesetzt)",
+        "error_detected": "Fehler erkannt",
+        "connection_error": "Verbindungsfehler"
+    },
+    "messages": {
+        "success": {
+            "inference_started": "Inferenz gestartet",
+            "inference_cancelled": "Inferenz erfolgreich abgebrochen.",
+            "cancel_request_sent": "Abbruchanfrage gesendet",
+            "config_exported": "Konfiguration erfolgreich exportiert",
+            "config_imported": "Konfiguration erfolgreich importiert!",
+            "settings_reset": "Alle Einstellungen wurden auf die Standardwerte zurückgesetzt",
+            "folder_open_sent": "Anfrage zum Öffnen des Ordners gesendet."
+        },
+        "error": {
+            "process_running": "Prozess läuft bereits",
+            "start_failed": "Inferenzprozess konnte nicht gestartet werden. Prüfe die Backend-Konsole.",
+            "validation_failed": "Fehler bei der Überprüfung der Pfade. Details siehe Konsole.",
+            "audio_not_found": "Audiodatei nicht gefunden",
+            "beatmap_not_found": "Beatmap-Datei nicht gefunden",
+            "beatmap_invalid_ext": "Beatmap-Datei muss die Endung .osu haben",
+            "audio_or_beatmap_required": "Für die Inferenz wird entweder ein „Beatmap-Pfad“ oder ein „Audio-Pfad“ benötigt",
+            "output_or_beatmap_required": "Für die Inferenz wird entweder ein „Ausgabe-Pfad“ oder ein „Beatmap-Pfad“ benötigt",
+            "browse_failed": "Durchsuchen nicht möglich. Stelle sicher, dass die Backend-API läuft.",
+            "connection_lost": "Fehler: Verbindung zum Prozess-Stream verloren.",
+            "file_not_found": "Fehler: Eine benötigte Datei wurde nicht gefunden.",
+            "generation_error": "Beim Erstellen der Beatmap ist ein Fehler aufgetreten. Details siehe Konsole/Logs.",
+            "task_error": "Beim Starten oder Ausführen der Generierungsaufgabe ist ein Fehler aufgetreten.",
+            "config_invalid": "Bitte wähle eine gültige JSON-Konfigurationsdatei aus.",
+            "config_import_failed": "Fehler beim Importieren der Konfiguration",
+            "export_cancelled": "Export vom Benutzer abgebrochen",
+            "save_failed": "Konfiguration konnte nicht gespeichert werden",
+            "cancel_failed": "Abbruchanfrage konnte nicht gesendet werden. Unbekannter Fehler.",
+            "open_folder_failed": "Ordner konnte über das Backend nicht geöffnet werden.",
+            "open_log_failed": "Logdatei konnte über das Backend nicht geöffnet werden.",
+            "invalid_osu_file": "Bitte wähle eine gültige .osu-Datei aus."
+        },
+        "confirm": {
+            "reset_settings": "Möchtest du wirklich alle Einstellungen auf die Standardwerte zurücksetzen? Dies kann nicht rückgängig gemacht werden."
+        }
+    },
+    "links": {
+        "view_warning_log": "Warnprotokoll anzeigen",
+        "open_folder": "Hier klicken, um den Ordner mit deiner Map zu öffnen.",
+        "open_log": "Warum? (öffnet das Fehlerprotokoll)",
+        "beatmap_created": "Hier klicken, um zur erstellten Beatmap zu gelangen..."
+    },
+    "descriptors": {
+        "omdb": {
+            "groups": {
+                "general": "Allgemein",
+                "meta_information": "Metainformationen",
+                "style": "Stil",
+                "song_representation": "Songdarstellung",
+                "skillsets": "Skillsets",
+                "aim": "Aim",
+                "tap": "Tap",
+                "scene": "Szene"
+            },
+            "items": {
+                "gimmick": {
+                    "label": "Gimmick",
+                    "tooltip": "Konzentriert sich auf eine einzige einzigartige Gestaltung oder Spielidee."
+                },
+                "2B": {
+                    "label": "2B",
+                    "tooltip": "Enthält Spielelemente, bei denen zwei oder mehr Objekte gleichzeitig platziert werden."
+                },
+                "slider only": {
+                    "label": "nur Slider",
+                    "tooltip": "Beschränkt die Objektauswahl auf Slider."
+                },
+                "circle only": {
+                    "label": "nur Kreise",
+                    "tooltip": "Beschränkt die Objektauswahl auf Kreise."
+                },
+                "swing": {
+                    "label": "Swing",
+                    "tooltip": "Verwendet die Snap-Teiler 1/3, 1/6 und 1/12 für die meisten oder alle Objekte."
+                },
+                "collab": {
+                    "label": "Collab",
+                    "tooltip": "Eine Map mit zwei oder mehr zugehörigen Mappern."
+                },
+                "megacollab": {
+                    "label": "Megacollab",
+                    "tooltip": "Eine Map mit 8 oder mehr zugehörigen Mappern."
+                },
+                "marathon": {
+                    "label": "Marathon",
+                    "tooltip": "Eine Map mit einer Drain-Zeit von über 5 Minuten."
+                },
+                "gungathon": {
+                    "label": "Gungathon",
+                    "tooltip": "Eine Map mit einer Drain-Zeit von über 10 Minuten."
+                },
+                "multi-song": {
+                    "label": "Multi-Song",
+                    "tooltip": "Enthält mehrere Songs innerhalb des Audios."
+                },
+                "variable timing": {
+                    "label": "variables Timing",
+                    "tooltip": "Enthält mehrere Timing-Punkte, meist für Songs ohne Metronom."
+                },
+                "accelerating bpm": {
+                    "label": "beschleunigende BPM",
+                    "tooltip": "Weist ein stetig steigendes Tempo auf."
+                },
+                "time signatures": {
+                    "label": "Taktarten",
+                    "tooltip": "Viele Wechsel oder ungewöhnliche Taktarten."
+                },
+                "storyboard": {
+                    "label": "Storyboard",
+                    "tooltip": "Enthält ein Storyboard, das das Spielerlebnis verbessert."
+                },
+                "storyboard gimmick": {
+                    "label": "Storyboard-Gimmick",
+                    "tooltip": "Verwendet Storyboard-Elemente, die die Spielweise der Map verändern."
+                },
+                "keysounds": {
+                    "label": "Keysounds",
+                    "tooltip": "Verwendet verschiedene getonte Hitsounds, um eine Melodie zu erzeugen."
+                },
+                "download unavailable": {
+                    "label": "kein Download verfügbar",
+                    "tooltip": "Kann nicht von der osu!-Website heruntergeladen werden."
+                },
+                "custom skin": {
+                    "label": "eigener Skin",
+                    "tooltip": "Verwendet eigene Skin-Elemente und Grafiken."
+                },
+                "featured artist": {
+                    "label": "Featured Artist",
+                    "tooltip": "Enthält Songs aus der Featured-Artist-Liste von osu!."
+                },
+                "custom song": {
+                    "label": "eigener Song",
+                    "tooltip": "Map zu einem Song, der eigens für die Map erstellt wurde."
+                },
+                "messy": {
+                    "label": "chaotisch",
+                    "tooltip": "Visuell chaotische und unordentliche Muster."
+                },
+                "geometric": {
+                    "label": "geometrisch",
+                    "tooltip": "Verwendet geometrische Formen im Design."
+                },
+                "grid snap": {
+                    "label": "Grid-Snap",
+                    "tooltip": "Objekte werden entlang eines quadratischen Rasters platziert."
+                },
+                "hexgrid": {
+                    "label": "Hexgrid",
+                    "tooltip": "Objekte werden entlang eines hexagonalen Rasters platziert."
+                },
+                "freeform": {
+                    "label": "Freeform",
+                    "tooltip": "Ein lockerer Umgang mit visueller Struktur."
+                },
+                "symmetrical": {
+                    "label": "symmetrisch",
+                    "tooltip": "Nutzt Symmetrie im Design."
+                },
+                "old-style revival": {
+                    "label": "Wiederbelebung alter Stile",
+                    "tooltip": "Ahmt einen Stil aus den frühen Tagen des Mappens nach."
+                },
+                "clean": {
+                    "label": "sauber",
+                    "tooltip": "Visuell aufgeräumte und geordnete Muster."
+                },
+                "slidershapes": {
+                    "label": "Sliderformen",
+                    "tooltip": "Verwendet eine Vielzahl verschiedener Sliderdesigns."
+                },
+                "distance snapped": {
+                    "label": "Distance-Snap",
+                    "tooltip": "Verwendet die eingebaute Distance-Snap-Funktion von osu!."
+                },
+                "iNiS-style": {
+                    "label": "iNiS-Stil",
+                    "tooltip": "Stammt aus den ursprünglichen DS-Spielen."
+                },
+                "avant-garde": {
+                    "label": "Avantgarde",
+                    "tooltip": "Experimentelle Gestaltungsphilosophien."
+                },
+                "perfect stacks": {
+                    "label": "perfekte Stacks",
+                    "tooltip": "Enthält perfekt überlappte gestapelte Noten."
+                },
+                "ninja spinners": {
+                    "label": "Ninja-Spinner",
+                    "tooltip": "Enthält sehr kurze Spinner."
+                },
+                "simple": {
+                    "label": "einfach",
+                    "tooltip": "Zugängliches und unkompliziertes Design."
+                },
+                "chaotic": {
+                    "label": "chaotisch",
+                    "tooltip": "Unvorhersehbares Map-Design."
+                },
+                "repetition": {
+                    "label": "Wiederholung",
+                    "tooltip": "Enthält wiedererkennbare, identische Muster."
+                },
+                "progression": {
+                    "label": "Progression",
+                    "tooltip": "Allmählich steigende Schwierigkeit."
+                },
+                "high contrast": {
+                    "label": "hoher Kontrast",
+                    "tooltip": "Verwendet auffällige Ideen, die Musikwechsel nachzeichnen."
+                },
+                "improvisation": {
+                    "label": "Improvisation",
+                    "tooltip": "Verwendet Muster, die nicht direkt zur Musik passen."
+                },
+                "playfield usage": {
+                    "label": "Spielfeldnutzung",
+                    "tooltip": "Bewusste Nutzung des Spielfelds."
+                },
+                "playfield constraint": {
+                    "label": "Spielfeld-Beschränkung",
+                    "tooltip": "Beschränkt die Objektplatzierung auf einen Teil des Spielfelds."
+                },
+                "video gimmick": {
+                    "label": "Video-Gimmick",
+                    "tooltip": "Bezieht sich in seinen Mustern auf das Hintergrundvideo."
+                },
+                "difficulty spike": {
+                    "label": "Schwierigkeitsspitze",
+                    "tooltip": "Ein plötzlicher, deutlicher Anstieg der Herausforderung."
+                },
+                "low sv": {
+                    "label": "niedrige SV",
+                    "tooltip": "Auffällige Verwendung niedriger Slider-Geschwindigkeit."
+                },
+                "high sv": {
+                    "label": "hohe SV",
+                    "tooltip": "Auffällige Verwendung hoher Slider-Geschwindigkeit."
+                },
+                "colorhax": {
+                    "label": "Colorhax",
+                    "tooltip": "Bewusste Verwendung von Combo-Farben zur Immersion."
+                },
+                "tech": {
+                    "label": "Tech",
+                    "tooltip": "Prüft ungewöhnliche Fähigkeiten."
+                },
+                "slider tech": {
+                    "label": "Slider-Tech",
+                    "tooltip": "Prüft Fähigkeiten im Umgang mit komplexen Slidern."
+                },
+                "complex sv": {
+                    "label": "komplexe SV",
+                    "tooltip": "Starke Änderungen der Slider-Geschwindigkeit, um das Lesen zu testen."
+                },
+                "reading": {
+                    "label": "Reading",
+                    "tooltip": "Prüft die Lesefähigkeit des Spielers."
+                },
+                "visually dense": {
+                    "label": "visuell dicht",
+                    "tooltip": "Muster mit vielen sichtbaren Noten, die das Lesen erschweren."
+                },
+                "overlap reading": {
+                    "label": "Overlap-Reading",
+                    "tooltip": "Überlappende Objekte verdecken die Notenreihenfolge."
+                },
+                "jump aim": {
+                    "label": "Jump-Aim",
+                    "tooltip": "Konzentriert sich stark auf Jumps."
+                },
+                "sharp aim": {
+                    "label": "scharfes Aim",
+                    "tooltip": "Starke Verwendung scharfer Winkelbewegungen."
+                },
+                "wide aim": {
+                    "label": "weites Aim",
+                    "tooltip": "Verwendet Muster mit weiten Winkelbewegungen."
+                },
+                "linear aim": {
+                    "label": "lineares Aim",
+                    "tooltip": "Erfordert kontinuierliche, gerade Bewegung."
+                },
+                "aim control": {
+                    "label": "Aim-Kontrolle",
+                    "tooltip": "Enthält abrupte Geschwindigkeits- oder Richtungswechsel."
+                },
+                "flow aim": {
+                    "label": "Flow-Aim",
+                    "tooltip": "Fördert durchgehend fließende Cursorbewegung."
+                },
+                "precision": {
+                    "label": "Präzision",
+                    "tooltip": "Erfordert feine, präzise Cursorbewegung."
+                },
+                "finger control": {
+                    "label": "Fingerkontrolle",
+                    "tooltip": "Prüft die Fähigkeit zu komplexem Tapping."
+                },
+                "complex snap divisors": {
+                    "label": "komplexe Snap-Teiler",
+                    "tooltip": "Verwendet ungewöhnliche Snap-Teiler."
+                },
+                "bursts": {
+                    "label": "Bursts",
+                    "tooltip": "Durchgehend wechselnde Muster, typischerweise mit höchstens 9 Noten."
+                },
+                "streams": {
+                    "label": "Streams",
+                    "tooltip": "Durchgehend wechselnde Muster, typischerweise mit mehr als 9 Noten."
+                },
+                "spaced streams": {
+                    "label": "Spaced Streams",
+                    "tooltip": "Streams mit großen Abständen zwischen den Noten."
+                },
+                "cutstreams": {
+                    "label": "Cutstreams",
+                    "tooltip": "Streams mit sehr ungleichmäßigen Abständen."
+                },
+                "stamina": {
+                    "label": "Stamina",
+                    "tooltip": "Prüft die Ausdauer über lange Zeiträume."
+                },
+                "aspire": {
+                    "label": "Aspire",
+                    "tooltip": "Nutzt Glitches für besondere Effekte."
+                },
+                "mapping contest": {
+                    "label": "Mapping-Contest",
+                    "tooltip": "Ein Beitrag zu einem Mapping-Contest."
+                },
+                "tournament custom": {
+                    "label": "Turnier-Custom",
+                    "tooltip": "Eine eigens für ein Turnier erstellte Map."
+                },
+                "tag": {
+                    "label": "Tag",
+                    "tooltip": "Für den Multiplayer-Modus Tag konzipiert."
+                },
+                "port": {
+                    "label": "Port",
+                    "tooltip": "Ursprünglich für andere Medien erstellt und dann importiert."
+                }
+            }
+        },
+        "user_tags": {
+            "groups": {
+                "additions": "Zusätze",
+                "context": "Kontext",
+                "expression": "Ausdruck",
+                "gimmick": "Gimmick",
+                "jumps": "Jumps",
+                "meta": "Meta",
+                "reading": "Reading",
+                "skillset": "Skillset",
+                "sliders": "Slider",
+                "streams": "Streams",
+                "style": "Stil",
+                "tech": "Tech"
+            },
+            "items": {
+                "tag_1": {
+                    "label": "chaotisch",
+                    "tooltip": "Visuell chaotische und bewusst unordentliche Muster, oft mit vielen Überlappungen und ungleichmäßigen visuellen Abständen zwischen Objekten."
+                },
+                "tag_2": {
+                    "label": "einfach",
+                    "tooltip": "Zugängliches und unkompliziertes Map-Design."
+                },
+                "tag_3": {
+                    "label": "chaotisch",
+                    "tooltip": "Unvorhersehbares Map-Design, das oft ungewöhnliche Skillsets testet."
+                },
+                "tag_4": {
+                    "label": "geometrisch",
+                    "tooltip": "Verwendet geometrische Formen im visuellen Design der Map."
+                },
+                "tag_5": {
+                    "label": "Freeform",
+                    "tooltip": "Ein ungebundener, lockerer Umgang mit visueller Struktur."
+                },
+                "tag_6": {
+                    "label": "Grid-Snap",
+                    "tooltip": "Objekte werden entlang eines quadratischen Rasters platziert, meist mit der eingebauten Grid-Snap-Funktion von osu!."
+                },
+                "tag_7": {
+                    "label": "Hexgrid",
+                    "tooltip": "Objekte werden entlang eines hexagonalen Rasters platziert."
+                },
+                "tag_8": {
+                    "label": "symmetrisch",
+                    "tooltip": "Nutzt Symmetrie im Map-Design, oft mit Spiegelung der Elemente entlang der horizontalen Mittellinie."
+                },
+                "tag_9": {
+                    "label": "Spielfeld-Beschränkung",
+                    "tooltip": "Beschränkt die Objektplatzierung auf einen bestimmten Teil des Spielfelds."
+                },
+                "tag_10": {
+                    "label": "Wiederbelebung alter Stile",
+                    "tooltip": "Ahmt einen Stil nach, der eng mit den frühen Tagen des Mappens verbunden ist, meist als Hommage oder um Nostalgie zu wecken."
+                },
+                "tag_11": {
+                    "label": "Wiederholung",
+                    "tooltip": "Verwendet wiedererkennbare, identische Muster oder Spielelemente."
+                },
+                "tag_12": {
+                    "label": "Progression",
+                    "tooltip": "Enthält eine allmähliche Steigerung der Schwierigkeit oder des Konzepts über die gesamte Map."
+                },
+                "tag_13": {
+                    "label": "hoher Kontrast",
+                    "tooltip": "Verwendet auffällige Ideen, die Musikwechsel nachzeichnen, und erzeugt deutliche Unterschiede zwischen einzelnen Abschnitten des Songs."
+                },
+                "tag_14": {
+                    "label": "Improvisation",
+                    "tooltip": "Verwendet Muster, die nicht zu Klängen der Musik passen, oft mit Hitsounds als zusätzlichen Klängen."
+                },
+                "tag_15": {
+                    "label": "Tech",
+                    "tooltip": "Prüft ungewöhnliche Fähigkeiten."
+                },
+                "tag_16": {
+                    "label": "Slider-Tech",
+                    "tooltip": "Prüft ungewöhnliche Fähigkeiten mit Slidern, etwa häufige Kicksliders oder Aim auf komplexen Sliderformen."
+                },
+                "tag_17": {
+                    "label": "Fingerkontrolle",
+                    "tooltip": "Verwendet komplexe Rhythmen, um die Tapping-Fähigkeit des Spielers zu prüfen."
+                },
+                "tag_18": {
+                    "label": "komplexe SV",
+                    "tooltip": "Ändert die Slider-Geschwindigkeit stark, um Lese- und Aim-Fähigkeiten zu prüfen."
+                },
+                "tag_19": {
+                    "label": "Jumps",
+                    "tooltip": "Konzentriert sich stark auf Jumps, d. h. weit auseinanderliegende Kreise, die den Spieler zum Hinbewegen, Abbremsen zum Treffen und erneuten Beschleunigen zum nächsten Objekt zwingen."
+                },
+                "tag_20": {
+                    "label": "scharf",
+                    "tooltip": "Muster mit starker Verwendung scharfer Winkelbewegungen."
+                },
+                "tag_21": {
+                    "label": "weit",
+                    "tooltip": "Muster mit starker Verwendung weiter Winkelbewegungen."
+                },
+                "tag_22": {
+                    "label": "linear",
+                    "tooltip": "Muster, die vom Spieler kontinuierliche Bewegung in einer geraden oder nahezu geraden Linie verlangen."
+                },
+                "tag_23": {
+                    "label": "Aim-Kontrolle",
+                    "tooltip": "Muster mit Geschwindigkeits- oder Richtungswechseln, die der natürlichen Bewegung des Spielers stark widersprechen."
+                },
+                "tag_24": {
+                    "label": "Flow-Aim",
+                    "tooltip": "Muster mit durchgehend fließender Cursorbewegung, meist durch Kombination aus weiten Winkeln und wenig Zeit zwischen den Objekten."
+                },
+                "tag_25": {
+                    "label": "Bursts",
+                    "tooltip": "Muster, die das aufeinanderfolgende Tippen von Gruppen mit 5–9 Noten verlangen."
+                },
+                "tag_26": {
+                    "label": "Streams",
+                    "tooltip": "Muster, die durchgehende Notentreffer verlangen, typischerweise mit mehr als 9 Noten."
+                },
+                "tag_27": {
+                    "label": "Spaced Streams",
+                    "tooltip": "Streams mit großem Abstand, typischerweise solche, bei denen sich die Noten nicht überlappen."
+                },
+                "tag_28": {
+                    "label": "Stamina",
+                    "tooltip": "Prüft die Fähigkeit des Spielers, über lange Zeit dichte Rhythmen zu tippen."
+                },
+                "tag_29": {
+                    "label": "Cutstreams",
+                    "tooltip": "Streams, bei denen der Abstand einiger Noten deutlich größer ist als im Rest des Streams."
+                },
+                "tag_30": {
+                    "label": "Reading",
+                    "tooltip": "Prüft die Lesefähigkeit des Spielers, d. h. Muster, die Notenreihenfolge und/oder Timing verschleiern."
+                },
+                "tag_31": {
+                    "label": "visuell dicht",
+                    "tooltip": "Enthält Muster, bei denen die Anzahl sichtbarer Noten das Erkennen von Reihenfolge und/oder Timing erschwert."
+                },
+                "tag_32": {
+                    "label": "Overlaps",
+                    "tooltip": "Enthält Muster, bei denen überlappende Objekte das Erkennen von Reihenfolge und/oder Timing erschweren."
+                },
+                "tag_33": {
+                    "label": "Präzision",
+                    "tooltip": "Umgangssprachlicher Begriff für Maps, die feine, präzise Bewegungen zum korrekten Zielen erfordern. Betrifft typischerweise Maps mit einer Kreisgröße von 6 oder mehr."
+                },
+                "tag_34": {
+                    "label": "Alt",
+                    "tooltip": "Umgangssprachlicher Begriff für Maps mit Rhythmen, die den Spieler zum Abwechseln der Noten anregen. Typischerweise verschieden von Burst- oder Stream-Maps."
+                },
+                "tag_35": {
+                    "label": "Collab",
+                    "tooltip": "Eine Map mit zwei oder mehr zugehörigen Mappern."
+                },
+                "tag_38": {
+                    "label": "Multi-Song",
+                    "tooltip": "Eine Map mit mehreren Songs."
+                },
+                "tag_39": {
+                    "label": "variables Timing",
+                    "tooltip": "Enthält mehrere Timing-Punkte, meist nötig bei Songs, die nicht mit einem Metronom aufgenommen wurden."
+                },
+                "tag_40": {
+                    "label": "Taktarten",
+                    "tooltip": "Ein Song mit vielen Taktwechseln oder einer ungewöhnlichen Taktart."
+                },
+                "tag_41": {
+                    "label": "sauber",
+                    "tooltip": "Visuell aufgeräumte und geordnete Muster, oft mit wenigen Überlappungen und gleichmäßigen visuellen Abständen zwischen Objekten."
+                },
+                "tag_42": {
+                    "label": "komplexe Sliderformen",
+                    "tooltip": "Verwendet eine große Vielfalt an Sliderdesigns."
+                },
+                "tag_43": {
+                    "label": "Aspire",
+                    "tooltip": "Nutzt Glitches, um Spiel- oder visuelle Effekte zu erzeugen, die sonst unmöglich wären. Stammt vom jährlichen Aspire-Mapping-Contest."
+                },
+                "tag_44": {
+                    "label": "Distance-Snap",
+                    "tooltip": "Verwendet für den größten Teil der Map die eingebaute Distance-Snap-Funktion von osu!."
+                },
+                "tag_45": {
+                    "label": "Mapping-Contest",
+                    "tooltip": "Ein Beitrag zu einem Mapping-Contest."
+                },
+                "tag_46": {
+                    "label": "Turnier-Custom",
+                    "tooltip": "Eine Map, die für ein laufendes Turnier erstellt wurde."
+                },
+                "tag_48": {
+                    "label": "komplexer Snap",
+                    "tooltip": "Maps mit auffälliger Verwendung gemischter oder ungewöhnlicher Snap-Teiler."
+                },
+                "tag_49": {
+                    "label": "iNiS-Stil",
+                    "tooltip": "Ein Stil aus den ursprünglichen DS-Spielen, erkennbar an der Betonung des Gesangsrhythmus, konstanter Slider-Geschwindigkeit und leicht verständlichem Grid-Snap."
+                },
+                "tag_50": {
+                    "label": "2B",
+                    "tooltip": "Enthält Spielelemente, bei denen zwei oder mehr Objekte gleichzeitig platziert werden. Der Begriff stammt von einer chinesischen Umschrift von „Idiot“."
+                },
+                "tag_51": {
+                    "label": "Spielfeldnutzung",
+                    "tooltip": "Enthält bewusste Nutzung des Spielfelds im Map-Design."
+                },
+                "tag_52": {
+                    "label": "Tag",
+                    "tooltip": "Enthält Spielelemente für den Multiplayer-Modus Tag, in dem mehrere Spieler eine Map gemeinsam absolvieren."
+                },
+                "tag_53": {
+                    "label": "Schwierigkeitsspitze",
+                    "tooltip": "Enthält einen plötzlichen und deutlichen Anstieg der Herausforderung im Spielverlauf."
+                },
+                "tag_54": {
+                    "label": "Avantgarde",
+                    "tooltip": "Nutzt grenzüberschreitende und experimentelle Gestaltungsphilosophien und verzichtet dabei oft auf Spiel- und Ästhetikkonventionen bis ins Extreme."
+                },
+                "tag_55": {
+                    "label": "Keysounds",
+                    "tooltip": "Enthält Hitsounds mit verschiedenen getonten Samples, die typischerweise eine Melodie zum Song bilden."
+                },
+                "tag_56": {
+                    "label": "Storyboard",
+                    "tooltip": "Enthält ein Storyboard, das die Spielweise verändert, meist indem Storyboard-Elemente anstelle der Hit-Objekte die Visuals der Map bestimmen."
+                },
+                "tag_57": {
+                    "label": "niedrige SV",
+                    "tooltip": "Verwendet niedrige Slider-Geschwindigkeit prominent als Schlüsselelement des Designs."
+                },
+                "tag_58": {
+                    "label": "hohe SV",
+                    "tooltip": "Verwendet hohe Slider-Geschwindigkeit prominent als Schlüsselelement des Designs."
+                },
+                "tag_59": {
+                    "label": "Megacollab",
+                    "tooltip": "Eine Map mit 8 oder mehr zugehörigen Mappern."
+                },
+                "tag_60": {
+                    "label": "nur Slider",
+                    "tooltip": "Beschränkt die Objektauswahl auf Slider."
+                },
+                "tag_61": {
+                    "label": "nur Kreise",
+                    "tooltip": "Beschränkt die Objektauswahl auf Kreise."
+                },
+                "tag_63": {
+                    "label": "eigener Skin",
+                    "tooltip": "Verwendet eigene Skin-Elemente und Grafiken."
+                },
+                "tag_64": {
+                    "label": "Video",
+                    "tooltip": "Nutzt Muster, die sich eng am beiliegenden Hintergrundvideo orientieren."
+                },
+                "tag_66": {
+                    "label": "perfekte Stacks",
+                    "tooltip": "Enthält perfekt überlappte gestapelte Noten mit niedriger Stack-Toleranz."
+                },
+                "tag_67": {
+                    "label": "Ninja-Spinner",
+                    "tooltip": "Enthält Spinner mit sehr kurzer Dauer."
+                },
+                "tag_70": {
+                    "label": "beschleunigende BPM",
+                    "tooltip": "Ein Song mit stetig steigendem Tempo."
+                },
+                "tag_71": {
+                    "label": "eigener Song",
+                    "tooltip": "Map zu einem Song, der eigens für die Map erstellt wurde. Dazu gehören Songs für einen Mapping-Contest, an dem die Map teilgenommen hat."
+                },
+                "tag_72": {
+                    "label": "gespiegelt",
+                    "tooltip": "Eine Map mit Mustern, die in schneller Folge an einer Achse gespiegelt werden."
+                },
+                "tag_73": {
+                    "label": "Vocal",
+                    "tooltip": "Muster, die sich hauptsächlich auf den Gesang konzentrieren."
+                },
+                "tag_74": {
+                    "label": "TnT",
+                    "tooltip": "Eine Map, die den Mapping-Stil von Taiko no Tatsujin imitiert."
+                },
+                "tag_75": {
+                    "label": "Speed",
+                    "tooltip": "Eine Map, die bei hohen BPMs durchgehendes Tippen verlangt."
+                },
+                "tag_76": {
+                    "label": "doppelte BPM",
+                    "tooltip": "Eine Map, die doppelt so schnell läuft, wie die BPM angibt."
+                },
+                "tag_77": {
+                    "label": "viele Finisher",
+                    "tooltip": "Verwendet Finisher auf ungewöhnliche Weise oder in großer Menge."
+                },
+                "tag_78": {
+                    "label": "viele Monos",
+                    "tooltip": "Verwendet Monos in großer Menge."
+                },
+                "tag_79": {
+                    "label": "umgekehrt",
+                    "tooltip": "Eine Map mit umgekehrten Mustern in regelmäßiger Folge."
+                },
+                "tag_80": {
+                    "label": "gelbe Noten",
+                    "tooltip": "Eine Map mit häufiger Verwendung extrem kurzer Slider, um Ghost-Noten zu simulieren."
+                },
+                "tag_82": {
+                    "label": "Barlines",
+                    "tooltip": "Eine Map, die Barlines zur Verbesserung der Visuals oder als Ersatz für Noten nutzt."
+                },
+                "tag_83": {
+                    "label": "Memory",
+                    "tooltip": "Eine Map, die um ein Auswendiglern-Konzept herum gestaltet ist."
+                },
+                "tag_84": {
+                    "label": "Taikosu",
+                    "tooltip": "Eine Map, die sowohl für osu! als auch für osu!taiko entworfen wurde."
+                },
+                "tag_85": {
+                    "label": "Swing",
+                    "tooltip": "Ein Song mit prominentem Einsatz von Swing-Rhythmen."
+                },
+                "tag_86": {
+                    "label": "Improvisation",
+                    "tooltip": "Eine Map, die auf vollständiger Improvisation basiert, die als zusätzliche Ebene zum Song dient."
+                },
+                "tag_87": {
+                    "label": "Tech",
+                    "tooltip": "Eine Map, die häufig komplexe Snaps verwendet."
+                },
+                "tag_88": {
+                    "label": "Convert",
+                    "tooltip": "Eine Map, die konvertierte Maps aus osu! imitiert."
+                },
+                "tag_89": {
+                    "label": "Hitsounds",
+                    "tooltip": "Eine Map, die nicht standardmäßige Hitsound-Samplesets verwendet."
+                },
+                "tag_90": {
+                    "label": "Tech",
+                    "tooltip": "Eine Map mit Fokus auf vielen 1/4-Slidern, Hypersliders und Stacks."
+                },
+                "tag_91": {
+                    "label": "Flow",
+                    "tooltip": "Eine Map mit Fokus auf natürlichen und intuitiven Bewegungsmustern."
+                },
+                "tag_92": {
+                    "label": "Antiflow",
+                    "tooltip": "Eine Map mit Fokus auf starke Richtungs- oder Geschwindigkeitswechsel, die der natürlichen Bewegung des Spielers widersprechen."
+                },
+                "tag_93": {
+                    "label": "Jump",
+                    "tooltip": "Eine Map mit Fokus auf konstante 1/2-Dashes oder Hyperdashes."
+                },
+                "tag_94": {
+                    "label": "keine Hyperdashes",
+                    "tooltip": "Eine Map, die keine Hyperdashes verwendet, obwohl sie für ihre Schwierigkeit erlaubt wären."
+                },
+                "tag_95": {
+                    "label": "lange Slider",
+                    "tooltip": "Eine Map, die über längere Zeit Slider verwendet, mit üblichem Spielablauf beim Einsammeln von Juice-Tropfen statt Früchten."
+                },
+                "tag_96": {
+                    "label": "viele Spinner",
+                    "tooltip": "Eine Map mit starker Verwendung von Spinnern."
+                },
+                "tag_97": {
+                    "label": "Convert",
+                    "tooltip": "Eine Map, die konvertierte Maps aus osu! imitiert, bei denen Struktur und Abstände unregelmäßig sind."
+                },
+                "tag_98": {
+                    "label": "Präzision",
+                    "tooltip": "Umgangssprachlicher Begriff für Maps, die feine, präzise Bewegungen zum Fangen von Früchten verlangen. Betrifft typischerweise Maps mit einer Kreisgröße von 6 oder mehr."
+                },
+                "tag_99": {
+                    "label": "Wiggles",
+                    "tooltip": "Eine Map mit Fokus auf schnelle Richtungswechsel."
+                },
+                "tag_100": {
+                    "label": "Hyperwalks",
+                    "tooltip": "Eine Map mit Hyperdashes, die den Spieler zum Gehen zwingen, da er sie sonst überschießt."
+                },
+                "tag_101": {
+                    "label": "dodge the beat",
+                    "tooltip": "Eine Map, in der der Spieler jedem Objekt ausweichen muss."
+                },
+                "tag_102": {
+                    "label": "Jumpstream",
+                    "tooltip": "Stream mit einer Mischung aus Chords mit 2 Noten."
+                },
+                "tag_103": {
+                    "label": "Handstream",
+                    "tooltip": "Stream mit einer Mischung aus Chords mit 3 Noten."
+                },
+                "tag_104": {
+                    "label": "Quadstream",
+                    "tooltip": "Stream mit einer Mischung aus Chords mit 4 Noten."
+                },
+                "tag_105": {
+                    "label": "Chordjack",
+                    "tooltip": "Maps mit gleichmäßig verteilten Chords, bei denen mehrere aufeinanderfolgende Noten auf denselben Spalten gestapelt sind."
+                },
+                "tag_106": {
+                    "label": "Longjack",
+                    "tooltip": "Maps mit langen Ketten aufeinanderfolgender Noten in derselben Spalte."
+                },
+                "tag_107": {
+                    "label": "Speedjack",
+                    "tooltip": "Maps mit kürzeren Jack-Sequenzen, gekennzeichnet durch den schnelleren Zeitabstand zwischen aufeinanderfolgenden gestapelten Noten."
+                },
+                "tag_108": {
+                    "label": "Wristjack",
+                    "tooltip": "Schnelle und/oder recht dichte Chordjack-Maps, bei denen die optimale Spieltechnik Handgelenksbewegungen einsetzt."
+                },
+                "tag_109": {
+                    "label": "Chordstream",
+                    "tooltip": "Maps mit Streams aus einer Mischung unterschiedlich großer Chords."
+                },
+                "tag_110": {
+                    "label": "Delay",
+                    "tooltip": "Maps mit hochgesnappten Streams, die auf dem verzögerten Soundeffekt des Songs basieren."
+                },
+                "tag_111": {
+                    "label": "Tech",
+                    "tooltip": "Eine Map, die häufig komplexe Snaps verwendet."
+                },
+                "tag_112": {
+                    "label": "gemischter Rice",
+                    "tooltip": "Maps mit mehreren Rice-Mustern."
+                },
+                "tag_113": {
+                    "label": "LN-Koordination",
+                    "tooltip": "Maps, die das gleichzeitige Halten mehrerer Long Notes verlangen, während andere Muster getroffen werden."
+                },
+                "tag_114": {
+                    "label": "LN-Release",
+                    "tooltip": "Maps mit verschiedenen Enden für Long-Note-Holds."
+                },
+                "tag_115": {
+                    "label": "LN-Inverse",
+                    "tooltip": "Maps mit Long-Note-Holds, die ständiges Halten und Loslassen in schneller Folge betonen. Das Hauptmerkmal von Inverse sind die „negativen Räume“."
+                },
+                "tag_116": {
+                    "label": "LN-Dichte",
+                    "tooltip": "Maps mit dichten Long-Note-Streams ohne Pausen."
+                },
+                "tag_117": {
+                    "label": "LN gemischt",
+                    "tooltip": "Maps mit mehreren Long-Note-Mustern."
+                },
+                "tag_118": {
+                    "label": "generischer Hybrid",
+                    "tooltip": "Maps, die einfachen Rice und Long Notes kombinieren."
+                },
+                "tag_119": {
+                    "label": "technischer Hybrid",
+                    "tooltip": "Maps, die technischen Rice und Long Notes kombinieren."
+                },
+                "tag_120": {
+                    "label": "Tiebreaker",
+                    "tooltip": "Maps, die die meisten Skillsets verschiedener Kategorien enthalten und meist länger als 5 Minuten sind."
+                },
+                "tag_121": {
+                    "label": "O2Jam",
+                    "tooltip": "Map, die traditionelle Mapping-Techniken aus O2Jam-Charts nachahmt."
+                },
+                "tag_122": {
+                    "label": "N+1",
+                    "tooltip": "Eine bestimmte Spielweise, bei der die linke Spalte unabhängig von den übrigen Spalten gemappt wird, die sonst eine Standard-Spielweise bilden."
+                },
+                "tag_123": {
+                    "label": "Dump",
+                    "tooltip": "Maps mit Objektgruppen, die eher auf Ausdehnung und Intensität der Klänge achten, statt einzelne Noten dem Klang jedes Tons folgen zu lassen."
+                },
+                "tag_124": {
+                    "label": "komplexe SV",
+                    "tooltip": "Ändert die Slider-Geschwindigkeit stark, um die Lesefähigkeit des Spielers zu prüfen."
+                },
+                "tag_125": {
+                    "label": "komplexe SV",
+                    "tooltip": "Ändert die Slider-Geschwindigkeit stark, um die Lesefähigkeit des Spielers zu prüfen."
+                },
+                "tag_128": {
+                    "label": "Stamina",
+                    "tooltip": "Prüft die Fähigkeit des Spielers, über lange Zeit dichte Rhythmen zu tippen."
+                },
+                "tag_129": {
+                    "label": "Stamina",
+                    "tooltip": "Prüft die Fähigkeit des Spielers, über lange Zeit dichte Rhythmen zu tippen."
+                },
+                "tag_130": {
+                    "label": "Quadrate",
+                    "tooltip": "Häufige Verwendung von Quadratmustern."
+                },
+                "tag_131": {
+                    "label": "Dreiecke",
+                    "tooltip": "Häufige Verwendung von Dreiecksmustern."
+                },
+                "tag_132": {
+                    "label": "Cross-Screen",
+                    "tooltip": "Häufige Verwendung von Jumps mit großem Abstand, meist auf gegenüberliegenden Seiten des Spielfelds."
+                },
+                "tag_133": {
+                    "label": "Stamina",
+                    "tooltip": "Prüft die Fähigkeit des Spielers, gespreizte Jumps über lange Zeit zu aimen."
+                },
+                "tag_135": {
+                    "label": "komplexer Snap",
+                    "tooltip": "Maps mit starker Verwendung gemischter oder ungewöhnlicher Snap-Teiler."
+                },
+                "tag_136": {
+                    "label": "komplexer Snap",
+                    "tooltip": "Maps mit starker Verwendung gemischter oder ungewöhnlicher Snap-Teiler."
+                },
+                "tag_137": {
+                    "label": "Gimmick",
+                    "tooltip": "Eindeutige oder obskure Spielelemente, die sich nicht in gängige Skillsets einordnen lassen."
+                },
+                "tag_138": {
+                    "label": "Sterne",
+                    "tooltip": "Häufige Verwendung von Stern-/Fünfeck-Mustern."
+                },
+                "tag_139": {
+                    "label": "hin und her",
+                    "tooltip": "Häufige Verwendung von Hin-und-her-Mustern."
+                },
+                "tag_140": {
+                    "label": "Freeform",
+                    "tooltip": "Häufige Verwendung von Jumps ohne klare Muster."
+                },
+                "tag_141": {
+                    "label": "Doubles",
+                    "tooltip": "Muster, die das aufeinanderfolgende Tippen von 2er-Notengruppen verlangen."
+                },
+                "tag_142": {
+                    "label": "Quads",
+                    "tooltip": "Muster, die das aufeinanderfolgende Tippen von 4er-Notengruppen verlangen."
+                },
+                "tag_143": {
+                    "label": "Inspo",
+                    "tooltip": "Maps, die sich direkt von anderen Maps oder Mappern inspirieren lassen."
+                },
+                "tag_144": {
+                    "label": "konzeptionell",
+                    "tooltip": "Bewusste Designentscheidungen, die nicht den üblichen Mapping-Konventionen folgen, meist um einen Teil des Songs kreativ auszudrücken."
+                },
+                "tag_145": {
+                    "label": "Combo-Farben",
+                    "tooltip": "Maps, die Combo-Farben passend zu Veränderungen im Song anpassen, auch Colorhax genannt."
+                }
+            }
+        }
+    }
+}
